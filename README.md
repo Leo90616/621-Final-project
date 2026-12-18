@@ -34,7 +34,8 @@ git clone https://github.com/Leo90616/621-Final-project.git repo-rag-codegen && 
 7. [Constraints on full reproduction](#7-constraints-on-full-reproduction)
 8. [Expected outputs](#8-expected-outputs)
 9. [Troubleshooting](#9-troubleshooting)
-10. [References](#10-references)
+10. [AI assistance](#10-ai-assistance)
+11. [References](#11-references)
 
 ---
 
@@ -432,7 +433,25 @@ The time depends on the machine and includes creating `.venv` the first time.
 
 ---
 
-## 10. References
+## 10. AI assistance
+
+We used Claude Code (Anthropic; Claude Opus models) as a coding assistant that supported us in
+completing the implementation. With its support, we:
+
+* implemented and refactored the experiment code in `src/rrc/` and `scripts/`;
+* built the analysis and report scripts (`analyze.py`, `final_report.py`);
+* packaged this artifact: retrieved the final run's results from Modal, created the verification
+  scripts (`verify.sh`, `scripts/verify_results.py`) and wrote this README.
+
+The research question, experimental design (retrieval methods, budgets, the different-repository
+control, statistical tests), the experiment runs and the interpretation of the results are our
+own. We reviewed all code and text produced with AI support. The code is checked by the offline
+test suite, and every reported number is reproduced from the saved outputs by `./verify.sh`
+(section 6A). The authors are responsible for all content.
+
+---
+
+## 11. References
 
 * Liu, T., Xu, C., & McAuley, J. (2024). RepoBench: Benchmarking repository-level code
   auto-completion systems. *ICLR 2024.* <https://arxiv.org/abs/2306.03091>
