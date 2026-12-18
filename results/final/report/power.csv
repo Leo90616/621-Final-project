@@ -1,0 +1,7 @@
+comparison,tasks,tasks that disagree %,"EM diff, pts [95% CI]",largest difference the CI allows (pts),detectable at 80% power (pts),tasks needed for 80% power at this diff
+BM25 vs Dense (UniXcoder),1400,3.43,"+0.29 [-0.71, +1.21]",1.21,1.39,"32,963"
+BM25 vs Hybrid (RRF),1400,2.0,"-0.14 [-0.86, +0.57]",0.86,1.06,"76,917"
+Dense (UniXcoder) vs Hybrid (RRF),1400,2.86,"-0.43 [-1.29, +0.43]",1.29,1.26,"12,207"
+BM25 vs Random,1400,4.79,"+1.21 [+0.07, +2.36]",2.36,1.64,"2,545"
+Dense (UniXcoder) vs Random,1400,4.79,"+0.93 [-0.21, +2.07]",2.07,1.64,"4,354"
+Hybrid (RRF) vs Random,1400,4.93,"+1.36 [+0.21, +2.50]",2.5,1.66,"2,098"

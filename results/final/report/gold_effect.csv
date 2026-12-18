@@ -1,0 +1,4 @@
+comparison,tasks,EM diff (pts),95% CI
+gold snippet in prompt vs other snippets only,916,+2.47,"[+1.06, +3.93]"
+other snippets only vs no context,916,+2.81,"[+1.51, +4.18]"
+with gold snippet vs no context,1398,+5.80,"[+4.34, +7.24]"

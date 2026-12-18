@@ -1,0 +1,34 @@
+{
+  "data": "data/main",
+  "out": "results/main/retrieval",
+  "methods": [
+    "random",
+    "jaccard",
+    "edit",
+    "bm25",
+    "dense",
+    "dense-codebert",
+    "hybrid"
+  ],
+  "dense_model": "unixcoder",
+  "keep_lines": 3,
+  "min_candidates": 5,
+  "random_repeats": 100,
+  "rrf_k": 60,
+  "lexical_tokenizer": null,
+  "device": null,
+  "offline_test_encoder": false,
+  "seed": 0,
+  "n_tasks": 500,
+  "n_scored": 282,
+  "seconds_per_method": {
+    "random": 0.03,
+    "jaccard": 0.89,
+    "edit": 1.49,
+    "bm25": 2.24,
+    "dense": 115.69,
+    "dense-codebert": 117.37,
+    "hybrid": 2.38
+  },
+  "encoder": "unixcoder"
+}

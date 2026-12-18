@@ -1,0 +1,16 @@
+split,condition,n,em,es,gold_in_prompt,snippets,prompt_tokens,latency_s
+all,oracle,400,25.0,60.85,99.8,1.98,1007.0,0.471
+all,bm25,400,24.0,59.64,41.8,1.7,1007.0,0.472
+all,hybrid,400,23.25,60.14,45.5,1.97,1008.0,0.468
+all,dense,400,22.25,59.21,53.0,2.48,1009.0,0.466
+all,none,400,19.0,56.59,0.0,0.0,474.0,0.443
+cross_file_first,oracle,200,18.5,56.43,100.0,1.94,1010.0,0.466
+cross_file_first,bm25,200,17.5,53.74,39.0,1.67,1010.0,0.466
+cross_file_first,hybrid,200,16.5,54.85,44.0,1.97,1010.0,0.461
+cross_file_first,dense,200,15.0,54.22,49.5,2.48,1011.0,0.468
+cross_file_first,none,200,10.5,50.12,0.0,0.0,463.0,0.491
+cross_file_random,oracle,200,31.5,65.27,99.5,2.02,1005.0,0.475
+cross_file_random,bm25,200,30.5,65.53,44.5,1.74,1004.0,0.478
+cross_file_random,hybrid,200,30.0,65.43,47.0,1.98,1005.0,0.474
+cross_file_random,dense,200,29.5,64.19,56.5,2.48,1006.0,0.464
+cross_file_random,none,200,27.5,63.06,0.0,0.0,485.0,0.394

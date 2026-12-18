@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Poster Session Script — Does Better Retrieval Mean Better Code Completion?</title>
+<style>
+  @page { size: letter; margin: 0.7in 0.75in; }
+  :root { --ink: #1c2430; --ink2: #4a5260; --muted: #7a808a; --blue: #2a6fdb; --line: #d9d6ce; --soft: #f5f4f0; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--ink);
+         font-size: 11.5pt; line-height: 1.45; margin: 0; }
+  h1 { font-size: 20pt; margin: 0 0 2pt; line-height: 1.15; }
+  .meta { color: var(--ink2); font-size: 10.5pt; margin-bottom: 14pt; }
+  h2 { font-size: 14.5pt; margin: 20pt 0 6pt; padding-bottom: 3pt; border-bottom: 1.5pt solid var(--line); }
+  h2 .t { color: var(--muted); font-weight: 500; font-size: 10.5pt; margin-left: 6pt; }
+  p { margin: 0 0 7pt; }
+  .say p { font-size: 13pt; line-height: 1.5; margin-bottom: 9pt; }
+  .cue { display: inline-block; background: var(--blue); color: #fff; font-size: 9pt; font-weight: 700;
+         border-radius: 3pt; padding: 0.5pt 5pt; margin-right: 5pt; vertical-align: 1.5pt; letter-spacing: 0.2pt; }
+  .short { break-inside: avoid; background: var(--soft); border-left: 4pt solid var(--blue); padding: 9pt 12pt; font-size: 12.5pt; }
+  .qa { margin: 0 0 9pt; break-inside: avoid; }
+  .qa .q { font-weight: 700; margin-bottom: 2pt; }
+  .qa .a { color: var(--ink); padding-left: 12pt; }
+  .tips li { margin-bottom: 3pt; }
+  table { border-collapse: collapse; width: 100%; font-size: 10.5pt; margin: 4pt 0 8pt; }
+  th { text-align: left; color: var(--muted); font-weight: 600; border-bottom: 1.5pt solid var(--line); padding: 3pt 6pt; }
+  td { padding: 3pt 6pt; border-bottom: 0.75pt solid #ebe9e3; vertical-align: top; }
+  td.n { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .avoid { color: #b03a2e; }
+  .pb { break-before: page; }
+  .small { font-size: 10pt; color: var(--ink2); }
+</style>
+</head>
+<body>
+
+<h1>Poster Session Script</h1>
+<div class="meta"><b>Does Better Retrieval Mean Better Code Completion?</b> · Team 3 · COMPSCI 621 · Poster session Dec 15, 11:30 AM–12:45 PM<br>
+Blue tags show which poster panel to point at.</div>
+
+<h2>1 · Overview <span class="t">about 2 minutes · each of us should be able to give it alone</span></h2>
+<div class="say">
+<p><span class="cue">PANEL 1</span>When a model completes a line of code, the function it needs is often defined in <b>another file</b>. A whole repository doesn't fit in the prompt, so a <b>retriever</b> picks a few code snippets to include. Our question: with a fixed prompt budget, does a <b>better retriever</b> actually give <b>more correct code</b>, and where does the gain come from?</p>
+
+<p><span class="cue">PANEL 2</span>We used RepoBench-Python: <b>1,400 tasks</b>, each a file cut off before a hidden line, plus a list of snippets from other files. We kept everything fixed: the model, DeepSeek-Coder 1.3B, and a 2,048-token prompt. <b>Only the ranking changes</b>: random order, BM25, dense, hybrid, and an oracle that puts the correct snippet first. As a control, we also gave the model code from <b>other repositories</b>, same length.</p>
+
+<p><span class="cue">PANEL 4</span>First result: the gain comes from <b>this repository's code</b>. Same-repository code adds <b>3.9 points</b> of exact match over code from other repositories, which adds nothing. But better ranking adds only <b>about 1 point</b> over random order, and that is not significant. Even perfect ranking adds just 2.2.</p>
+
+<p><span class="cue">PANEL 5</span>Why? Our retrievers find the right snippet 2–3 times more often than the baselines, but correct code barely moves. Three reasons: the prompt fits about 3–4 of a median 7 candidates, so <b>random order already includes the right snippet half the time</b>; <b>half the gain needs no gold snippet</b> at all; and the small <b>model is a bottleneck</b>: even with the answer first, it completes only 28.5% of lines.</p>
+
+<p><span class="cue">TAKEAWAYS</span>So: repository code matters, ranking barely does here. <span class="cue">PANEL 6</span>Ranking may matter more when the prompt holds fewer of the candidates. Our budget sweep hints at that, but it is exploratory.</p>
+</div>
+
+<h2 style="break-after: avoid">2 · 30-second version <span class="t">for a visitor in a hurry</span></h2>
+<div class="short">We tested whether better code retrieval gives more correct code completions, keeping the model and prompt size fixed and changing only the ranking. Code from the same repository helps a lot, +3.9 points over code from elsewhere, but better ranking adds only about 1 point. The prompt already fits several snippets, so random order often includes the right one, and much of the benefit comes from any code in the repository, not the exact right snippet.</div>
+
+<h2>3 · Presenting tips</h2>
+<ul class="tips">
+  <li>Start with the question, not the method. Ask the visitor: <i>"Do you know retrieval-augmented generation?"</i> Skip panel 1 if they do.</li>
+  <li>Point at the figure while you say each number. Let panel 4 carry the main result.</li>
+  <li>Use <b>"not significant"</b> and <b>"tied"</b>. <span class="avoid">Avoid "dense is worse" or "ranking doesn't matter at all".</span> Say "barely matters on this benchmark".</li>
+  <li>If you don't know an answer: "We didn't test that. It's a good follow-up." Don't guess.</li>
+</ul>
+
+<h2 class="pb">4 · Likely questions</h2>
+
+<div class="qa"><div class="q">What is the "gold snippet" and Hit@1?</div>
+<div class="a">RepoBench labels, for each task, the one snippet that defines what the hidden line uses. That is the gold snippet. Hit@1 is how often a retriever ranks it first. We compute Hit@1 on tasks with at least 5 candidates; with 2–3 candidates, even random order looks good.</div></div>
+
+<div class="qa"><div class="q">Why the "other repositories" control?</div>
+<div class="a">To separate "the right code" from "just more text". It gets the same amount of code as random order (about 1,140 tokens) but from other repositories. It adds nothing (+0.1), while same-repository code adds +3.9, so the gain is not just from a longer prompt.</div></div>
+
+<div class="qa"><div class="q">Why doesn't better ranking help more?</div>
+<div class="a">(1) <b>Random order gets lucky:</b> about 3–4 snippets fit out of a median of 7, so random order already includes the gold snippet in 52% of prompts; rankers raise that only to 54–68%. (2) <b>Half the gain needs no gold snippet:</b> no retrieval → other repository snippets is +2.8; adding the gold snippet is +2.5 more. Random order already gets the first half. (3) <b>Model bottleneck:</b> even oracle reaches only 28.5%.</div></div>
+
+<div class="qa"><div class="q">How can half the gain come without the right snippet?</div>
+<div class="a">Other files show the project's names, imports, helper functions and style, which the model can copy. We measured it within the same tasks: on 916 tasks the gold snippet was in the prompt for some conditions and not others, so task difficulty cancels out.</div></div>
+
+<div class="qa"><div class="q">Dense finds the gold snippet most often. Why isn't it best?</div>
+<div class="a">First, the three are tied: BM25 − dense = +0.3 points, CI [−0.7, +1.2]. Two possible reasons, not tested directly: (1) <b>packing:</b> BM25 favours long snippets (about 2.7 per prompt) and dense fits 3.7, so many of dense's extra gold snippets sit in lower slots, further from the code. (2) <b>meaning vs names:</b> on the 288 tasks where only dense gets the gold snippet in, it gains just +1.7 points; those snippets match by meaning but share few names, and exact match needs exact names.</div></div>
+
+<div class="qa"><div class="q">The BM25 confidence interval excludes 0, but you say it's not significant?</div>
+<div class="a">The bars are unadjusted 95% CIs. The dots use Holm-corrected p-values, because we compare three retrievers against random and need to limit false alarms across those three tests. Hybrid's raw p = 0.030 becomes 0.088 after correction; BM25's 0.050 becomes 0.100. So: a hint of about 1 point, but not enough evidence.</div></div>
+
+<div class="qa"><div class="q">Is Holm correction because you ran the experiment many times?</div>
+<div class="a">No. Decoding is greedy, so every run gives the same output. It's because we test several comparisons for the same question. We fixed 4 groups of comparisons in advance and corrected within each.</div></div>
+
+<div class="qa"><div class="q">In panel 6, BM25 drops below random at 2,048 tokens. Why?</div>
+<div class="a">Noise. At that budget BM25 and random disagree on only 12 of 400 tasks, split 5 to 7 (p = 0.77). With more room, random order gets the gold snippet in almost as often as BM25 (54% vs 57%), so their prompts are nearly the same. That's why the panel is marked exploratory.</div></div>
+
+<div class="qa"><div class="q">What changed from the midterm?</div>
+<div class="a">We scaled from 400 to 1,400 tasks and added the other-repositories control. The confidence intervals got about 2× narrower: BM25 − dense went from [−0.5, +3.5] to [−0.7, +1.2]. More data didn't reveal a difference between retrievers; it showed that any difference is small.</div></div>
+
+<div class="qa"><div class="q">Why a 1.3B model? Why exact match?</div>
+<div class="a">A small model let us run every condition on every task (9,800 completions). It is also our main limitation: a larger model may use retrieved code better. Exact match is strict, but edit similarity shows the same pattern.</div></div>
+
+<div class="qa"><div class="q">Could the model have memorized these repositories?</div>
+<div class="a">RepoBench v1.1 uses repositories created in late 2023, after the model's training data, so memorization is unlikely.</div></div>
+
+<div class="qa"><div class="q">Does this mean retrieval is useless?</div>
+<div class="a">No. Retrieval clearly helps: about +4 points from same-repository code. What matters little here is how precisely it is ranked. In real repositories with many more files, random order would rarely include the right snippet, so ranking would likely matter more.</div></div>
+
+<div class="qa"><div class="q">What would you do next?</div>
+<div class="a">Try larger models (7B+) to see whether the model is the limit; run the budget sweep on all 1,400 tasks; compare a fixed number of snippets instead of a fixed token budget, to separate ranking quality from snippet length; and try richer queries than the last 3 lines.</div></div>
+
+<h2>5 · Key numbers</h2>
+<table>
+  <tr><th>What</th><th>Number</th></tr>
+  <tr><td>Exact match: none / other repositories / random</td><td class="n">22.3 / 22.4 / 26.3%</td></tr>
+  <tr><td>Exact match: dense / BM25 / hybrid / oracle</td><td class="n">27.2 / 27.5 / 27.6 / 28.5%</td></tr>
+  <tr><td>Random − other repositories</td><td class="n">+3.9 [+2.6, +5.4], p &lt; 0.001</td></tr>
+  <tr><td>BM25 / dense / hybrid − random (Holm p)</td><td class="n">+1.2 (0.100) / +0.9 (0.142) / +1.4 (0.088)</td></tr>
+  <tr><td>Oracle − random</td><td class="n">+2.2 [+0.9, +3.5], p = 0.003</td></tr>
+  <tr><td>Hit@1: tested retrievers / baseline rankers</td><td class="n">26–28% / 11–16%</td></tr>
+  <tr><td>Gold snippet in prompt: random / BM25 / hybrid / dense</td><td class="n">52 / 54 / 60 / 68%</td></tr>
+  <tr><td>No retrieval → other repository snippets / → with gold snippet</td><td class="n">+2.8 / +5.3 (916 tasks)</td></tr>
+  <tr><td>Candidates per task</td><td class="n">2–55, median 7; about 3–4 fit</td></tr>
+  <tr><td>Data</td><td class="n">1,400 tasks × 7 conditions = 9,800 completions</td></tr>
+</table>
+<p class="small">Statistics: paired comparisons on the same tasks; exact McNemar test; paired bootstrap 95% CI; Holm correction within each question.</p>
+
+</body>
+</html>

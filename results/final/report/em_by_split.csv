@@ -1,0 +1,8 @@
+condition,cross_file_first,cross_file_random,all
+oracle,22.29,34.71,28.5
+hybrid,21.29,34.0,27.64
+bm25,20.86,34.14,27.5
+dense,20.57,33.86,27.21
+random,20.43,32.14,26.29
+other_repo,14.86,29.86,22.36
+none,15.0,29.57,22.29

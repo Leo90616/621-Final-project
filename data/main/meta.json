@@ -1,0 +1,38 @@
+{
+  "dataset": "tianyang/repobench_python_v1.1",
+  "splits": {
+    "cross_file_first": {
+      "n": 200,
+      "n_requested": 200,
+      "levels": [
+        "4k",
+        "8k",
+        "12k",
+        "16k"
+      ],
+      "seed": 42
+    },
+    "cross_file_random": {
+      "n": 200,
+      "n_requested": 200,
+      "levels": [
+        "4k",
+        "8k",
+        "12k",
+        "16k"
+      ],
+      "seed": 42
+    },
+    "in_file": {
+      "n": 100,
+      "n_requested": 100,
+      "levels": [
+        "4k",
+        "8k",
+        "12k",
+        "16k"
+      ],
+      "seed": 42
+    }
+  }
+}

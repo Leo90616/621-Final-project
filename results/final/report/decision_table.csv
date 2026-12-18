@@ -1,0 +1,12 @@
+question,comparison,"EM diff, pts [95% CI]",p (Holm),answer
+Does ranking quality matter?,BM25 vs Random,"+1.21 [+0.07, +2.36]",0.100,no significant difference
+Does ranking quality matter?,Dense (UniXcoder) vs Random,"+0.93 [-0.21, +2.07]",0.142,no significant difference
+Does ranking quality matter?,Hybrid (RRF) vs Random,"+1.36 [+0.21, +2.50]",0.088,no significant difference
+"Does this repository's code help, even unranked?",Random vs Other repository (control),"+3.93 [+2.57, +5.36]",<0.001,yes: Random is higher by 3.93 points
+Does any extra code help (format/length)?,Other repository (control) vs No retrieval,"+0.07 [-0.64, +0.86]",1.000,no significant difference
+"Do BM25, dense and hybrid differ?",BM25 vs Dense (UniXcoder),"+0.29 [-0.71, +1.21]",1.000,no significant difference
+"Do BM25, dense and hybrid differ?",BM25 vs Hybrid (RRF),"-0.14 [-0.86, +0.57]",1.000,no significant difference
+"Do BM25, dense and hybrid differ?",Dense (UniXcoder) vs Hybrid (RRF),"-0.43 [-1.29, +0.43]",1.000,no significant difference
+How much room is left above each method?,Oracle vs BM25,"+1.00 [+0.07, +2.00]",0.119,no significant difference
+How much room is left above each method?,Oracle vs Dense (UniXcoder),"+1.29 [+0.29, +2.36]",0.060,no significant difference
+How much room is left above each method?,Oracle vs Hybrid (RRF),"+0.86 [-0.14, +1.86]",0.126,no significant difference

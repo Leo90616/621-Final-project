@@ -1,0 +1,3 @@
+# Everything for the full experiment (data download, dense retrieval, tests).
+# Equivalent to: pip install -e ".[data,dense,dev]"
+-e .[data,dense,dev]

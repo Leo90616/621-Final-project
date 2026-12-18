@@ -1,0 +1,13 @@
+split,condition,n,em,es,gold_in_prompt,snippets,prompt_tokens,latency_s
+all,oracle,400,25.25,60.57,99.8,1.98,1007.0,0.063
+all,bm25,400,24.5,59.59,41.8,1.7,1007.0,0.065
+all,random,400,23.0,59.32,34.2,2.21,1008.0,0.065
+all,none,400,19.25,56.99,0.0,0.0,474.0,0.072
+cross_file_first,oracle,200,19.0,56.2,100.0,1.94,1010.0,0.067
+cross_file_first,bm25,200,18.0,54.12,39.0,1.67,1010.0,0.068
+cross_file_first,random,200,17.0,53.63,36.0,2.13,1010.0,0.068
+cross_file_first,none,200,11.0,50.68,0.0,0.0,463.0,0.092
+cross_file_random,oracle,200,31.5,64.95,99.5,2.02,1005.0,0.06
+cross_file_random,bm25,200,31.0,65.05,44.5,1.74,1004.0,0.062
+cross_file_random,random,200,29.0,65.01,32.5,2.28,1006.0,0.062
+cross_file_random,none,200,27.5,63.31,0.0,0.0,485.0,0.052
